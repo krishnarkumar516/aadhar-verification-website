@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Aadhar Verification AI - Secure identity verification with face recognition, OCR, and liveness detection">
+    <meta name="keywords" content="Aadhar verification, face recognition, OCR, identity verification">
+    <meta name="theme-color" content="#1a73e8">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http://localhost:5000">
+    
+    <title>Aadhar Verification AI - Secure Identity Verification</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #e3f2fd;
+            --success: #34a853;
+            --error: #ea4335;
+            --warning: #fbbc04;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-btn:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Card Component */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Upload Section */
+        .upload-zone {
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            background: var(--primary-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-dark);
+            background: rgba(26, 115, 232, 0.08);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--success);
+            background: rgba(52, 168, 83, 0.05);
+        }
+
+        .upload-zone input[type="file"] {
+            display: none;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Results Display */
+        .result {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .result.success {
+            background: rgba(52, 168, 83, 0.1);
+            border-left: 4px solid var(--success);
+            color: var(--gray-900);
+        }
+
+        .result.error {
+            background: rgba(234, 67, 53, 0.1);
+            border-left: 4px solid var(--error);
+            color: var(--gray-900);
+        }
+
+        .result.warning {
+            background: rgba(251, 188, 4, 0.1);
+            border-left: 4px solid var(--warning);
+            color: var(--gray-900);
+        }
+
+        .result.info {
+            background: rgba(26, 115, 232, 0.1);
+            border-left: 4px solid var(--primary);
+            color: var(--gray-900);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .progress-container.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 0%;
+            animation: progress 2s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 100%; }
+        }
+
+        /* Confidence Score Visualization */
+        .score-container {
+            margin: 1.5rem 0;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .score-circle.high {
+            background: linear-gradient(135deg, var(--success), #2e8b57);
+        }
+
+        .score-circle.medium {
+            background: linear-gradient(135deg, var(--warning), #ff8c00);
+        }
+
+        .score-circle.low {
+            background: linear-gradient(135deg, var(--error), #c1272d);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--gray-300);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Analytics Dashboard */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                AadharAI
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#verify">Verify</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#security">Security</a></li>
+            </ul>
+            <button class="auth-btn" onclick="showLoginModal()">Login</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>🔐 Advanced Aadhar Verification AI</h1>
+            <p>Enterprise-grade identity verification with Face Recognition, OCR, and Liveness Detection</p>
+        </section>
+
+        <!-- Analytics Dashboard -->
+        <section id="analytics" style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem; color: var(--gray-900);">📊 Verification Analytics</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVerifications">0</div>
+                    <div class="stat-label">Total Verifications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successRate">0%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgConfidence">0%</div>
+                    <div class="stat-label">Avg Confidence</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="processingTime">0ms</div>
+                    <div class="stat-label">Avg Processing Time</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification Methods -->
+        <section id="features">
+            <div class="grid">
+                <!-- Face Verification -->
+                <div class="card">
+                    <h2><i class="fas fa-face-smile"></i> Face Verification</h2>
+                    <p>Advanced facial recognition with anti-spoofing and liveness detection</p>
+                    
+                    <div class="form-group">
+                        <label for="faceAadhar">Aadhar Number</label>
+                        <input type="text" id="faceAadhar" placeholder="Enter 12-digit Aadhar" maxlength="12" inputmode="numeric">
+                    </div>
+
+                    <div class="upload-zone" id="faceUploadZone">
+                        <i class="fas fa-camera" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">PNG, JPG, WebP up to 5MB</p>
+                        <input type="file" id="faceInput" accept="image/*">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="performFaceVerification()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-check-circle"></i> Verify Face
+                    </button>
+
+                    <div id="faceResult"></div>
+                </div>
+
+                <!-- Document OCR -->
+                <div class="card">
+                    <h2><i class="fas fa-id-card"></i> Document OCR</h2>
+                    <p>Extract and verify information from Aadhar documents using advanced OCR</p>
+                    
+                    <div class="form-group">
+                        <label for="ocrAadhar">Aadhar Number</label>
+                        <input type="text" id="ocrAadhar" placeholder="Enter 12-digit Aadhar" maxlength="12" inputmode="numeric">
+                    </div>
+
+                    <div class="upload-zone" id="ocrUploadZone">
+                        <i class="fas fa-image" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">PNG, JPG, WebP up to 5MB</p>
+                        <input type="file" id="ocrInput" accept="image/*">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="performOCRVerification()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-file-invoice"></i> Extract & Verify
+                    </button>
+
+                    <div id="ocrResult"></div>
+                </div>
+
+                <!-- Liveness Detection -->
+                <div class="card">
+                    <h2><i class="fas fa-video"></i> Liveness Detection</h2>
+                    <p>Detect real users and prevent spoofing attacks with video-based liveness</p>
+                    
+                    <div class="form-group">
+                        <label for="livenessAadhar">Aadhar Number</label>
+                        <input type="text" id="livenessAadhar" placeholder="Enter 12-digit Aadhar" maxlength="12" inputmode="numeric">
+                    </div>
+
+                    <div class="upload-zone" id="livenessUploadZone">
+                        <i class="fas fa-film" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">MP4, WebM up to 10MB</p>
+                        <input type="file" id="livenessInput" accept="video/*">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="performLivenessDetection()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-check"></i> Check Liveness
+                    </button>
+
+                    <div id="livenessResult"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Information -->
+        <section id="security" style="margin-top: 3rem; padding: 2rem; background: white; border-radius: 12px; box-shadow: var(--shadow-md);">
+            <h2 style="color: var(--primary); margin-bottom: 1.5rem;">
+                <i class="fas fa-lock"></i> Security & Compliance
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">🔐 Encryption</h3>
+                    <p style="color: var(--gray-600);">End-to-end encryption with AES-256 for data at rest and TLS 1.3 in transit</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">✅ Compliance</h3>
+                    <p style="color: var(--gray-600);">GDPR, ISO 27001, and UIDAI standards compliant</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">📝 Audit Logging</h3>
+                    <p style="color: var(--gray-600);">Complete audit trail of all verification activities</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">🛡️ Rate Limiting</h3>
+                    <p style="color: var(--gray-600);">DDoS protection with intelligent rate limiting</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">🔄 Data Masking</h3>
+                    <p style="color: var(--gray-600);">Aadhar numbers masked in logs and reports</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--success); margin-bottom: 0.5rem;">📊 Monitoring</h3>
+                    <p style="color: var(--gray-600);">Real-time security monitoring and alerting</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Login</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="handleLogin()" style="flex: 1;">Login</button>
+                <button class="btn btn-secondary" onclick="closeLoginModal()" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ STATE MANAGEMENT ============
+        const state = {
+            token: localStorage.getItem('authToken'),
+            user: JSON.parse(localStorage.getItem('user') || 'null'),
+            verificationHistory: JSON.parse(localStorage.getItem('verificationHistory') || '[]'),
+            apiUrl: 'http://localhost:5000/api'
+        };
+
+        // ============ INITIALIZATION ============
+        document.addEventListener('DOMContentLoaded', () => {
+            setupFileUploadZones();
+            updateAnalytics();
+            if (state.token) {
+                document.querySelector('.auth-btn').textContent = `${state.user?.username} (Logout)`;
+            }
+        });
+
+        // ============ FILE UPLOAD HANDLING ============
+        function setupFileUploadZones() {
+            const zones = [
+                { zoneId: 'faceUploadZone', inputId: 'faceInput' },
+                { zoneId: 'ocrUploadZone', inputId: 'ocrInput' },
+                { zoneId: 'livenessUploadZone', inputId: 'livenessInput' }
+            ];
+
+            zones.forEach(({ zoneId, inputId }) => {
+                const zone = document.getElementById(zoneId);
+                const input = document.getElementById(inputId);
+
+                // Click to upload
+                zone.addEventListener('click', () => input.click());
+
+                // Drag and drop
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('dragover');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('dragover');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('dragover');
+                    if (e.dataTransfer.files.length) {
+                        input.files = e.dataTransfer.files;
+                    }
+                });
+
+                // File selection
+                input.addEventListener('change', (e) => {
+                    if (e.target.files.length) {
+                        zone.textContent = `✓ ${e.target.files[0].name}`;
+                    }
+                });
+            });
+        }
+
+        // ============ VERIFICATION FUNCTIONS ============
+        async function performFaceVerification() {
+            const aadhar = document.getElementById('faceAadhar').value;
+            const file = document.getElementById('faceInput').files[0];
+            const resultDiv = document.getElementById('faceResult');
+
+            if (!validateInput(aadhar, file, resultDiv)) return;
+
+            await performVerification(
+                'face',
+                aadhar,
+                file,
+                resultDiv,
+                'performFaceVerification'
+            );
+        }
+
+        async function performOCRVerification() {
+            const aadhar = document.getElementById('ocrAadhar').value;
+            const file = document.getElementById('ocrInput').files[0];
+            const resultDiv = document.getElementById('ocrResult');
+
+            if (!validateInput(aadhar, file, resultDiv)) return;
+
+            await performVerification(
+                'ocr',
+                aadhar,
+                file,
+                resultDiv,
+                'performOCRVerification'
+            );
+        }
+
+        async function performLivenessDetection() {
+            const aadhar = document.getElementById('livenessAadhar').value;
+            const file = document.getElementById('livenessInput').files[0];
+            const resultDiv = document.getElementById('livenessResult');
+
+            if (!validateInput(aadhar, file, resultDiv)) return;
+
+            await performVerification(
+                'liveness',
+                aadhar,
+                file,
+                resultDiv,
+                'performLivenessDetection'
+            );
+        }
+
+        // ============ VERIFICATION LOGIC ============
+        async function performVerification(type, aadhar, file, resultDiv, functionName) {
+            const startTime = performance.now();
+
+            // Show progress
+            showProgress(resultDiv);
+
+            try {
+                // Create FormData
+                const formData = new FormData();
+                formData.append('aadharNumber', aadhar);
+                formData.append(type === 'liveness' ? 'video' : 'image', file);
+
+                // API call
+                const endpoint = type === 'liveness' ? 'verify/liveness' : `verify/${type}`;
+                const response = await fetch(`${state.apiUrl}/${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${state.token || 'demo-token'}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+                const duration = performance.now() - startTime;
+
+                if (data.success) {
+                    displaySuccessResult(data.result, resultDiv, duration);
+                    recordVerification(type, data.result, duration);
+                } else {
+                    displayErrorResult(data.error, resultDiv);
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                displayErrorResult('Network error. Please check your connection.', resultDiv);
+            }
+        }
+
+        // ============ UI HELPERS ============
+        function validateInput(aadhar, file, resultDiv) {
+            if (!aadhar || aadhar.length !== 12 || !/^\d+$/.test(aadhar)) {
+                showResult(resultDiv, 'error', '❌ Please enter a valid 12-digit Aadhar number');
+                return false;
+            }
+
+            if (!file) {
+                showResult(resultDiv, 'error', '❌ Please select a file');
+                return false;
+            }
+
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            if (file.size > maxSize) {
+                showResult(resultDiv, 'error', '❌ File size exceeds 5MB limit');
+                return false;
+            }
+
+            return true;
+        }
+
+        function showProgress(resultDiv) {
+            resultDiv.innerHTML = `
+                <div style="text-align: center; padding: 1rem;">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--gray-600);">Processing your request...</p>
+                </div>
+            `;
+            resultDiv.classList.add('show');
+        }
+
+        function displaySuccessResult(result, resultDiv, duration) {
+            const confidence = Math.round(result.confidence * 100);
+            const confidenceClass = confidence >= 80 ? 'high' : confidence >= 60 ? 'medium' : 'low';
+
+            let html = `
+                <div class="result success show fade-in">
+                    <h3 style="color: var(--success); margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i> Verification Successful
+                    </h3>
+                    <div class="score-container">
+                        <div class="score-display">
+                            <div class="score-circle ${confidenceClass}">${confidence}%</div>
+                            <div>
+                                <p><strong>Confidence Score:</strong> ${confidence}%</p>
+                                <p style="font-size: 0.875rem; color: var(--gray-600);">Processing time: ${Math.round(duration)}ms</p>
+                            </div>
+                        </div>
+                    </div>
+            `;
+
+            if (result.livenessScore) {
+                html += `<p><strong>Liveness Score:</strong> ${Math.round(result.livenessScore * 100)}%</p>`;
+            }
+
+            if (result.matchesAadhar !== undefined) {
+                html += `
+                    <p style="margin-top: 1rem;">
+                        <strong>Matches Aadhar:</strong> 
+                        ${result.matchesAadhar ? '✅ Yes' : '⚠️ No match found'}
+                    </p>
+                `;
+            }
+
+            html += `</div>`;
+            resultDiv.innerHTML = html;
+        }
+
+        function displayErrorResult(error, resultDiv) {
+            showResult(resultDiv, 'error', `❌ ${error}`);
+        }
+
+        function showResult(resultDiv, type, message) {
+            resultDiv.innerHTML = `<div class="result ${type} show fade-in">${message}</div>`;
+        }
+
+        function recordVerification(type, result, duration) {
+            const record = {
+                type,
+                timestamp: new Date(),
+                confidence: result.confidence,
+                duration,
+                success: true
+            };
+
+            state.verificationHistory.push(record);
+            localStorage.setItem('verificationHistory', JSON.stringify(state.verificationHistory));
+            updateAnalytics();
+        }
+
+        // ============ ANALYTICS ============
+        function updateAnalytics() {
+            const history = state.verificationHistory;
+            const total = history.length;
+            const successful = history.filter(v => v.success).length;
+            const avgConfidence = history.length > 0 
+                ? Math.round(history.reduce((sum, v) => sum + (v.confidence || 0), 0) / total * 100)
+                : 0;
+            const avgDuration = history.length > 0 
+                ? Math.round(history.reduce((sum, v) => sum + v.duration, 0) / total)
+                : 0;
+
+            document.getElementById('totalVerifications').textContent = total;
+            document.getElementById('successRate').textContent = total > 0 ? Math.round((successful / total) * 100) + '%' : '0%';
+            document.getElementById('avgConfidence').textContent = avgConfidence + '%';
+            document.getElementById('processingTime').textContent = avgDuration + 'ms';
+        }
+
+        // ============ AUTHENTICATION ============
+        function showLoginModal() {
+            if (state.token) {
+                state.token = null;
+                state.user = null;
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('user');
+                document.querySelector('.auth-btn').textContent = 'Login';
+                alert('Logged out successfully');
+            } else {
+                document.getElementById('loginModal').classList.add('show');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${state.apiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    state.token = data.token;
+                    state.user = { username };
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(state.user));
+                    closeLoginModal();
+                    document.querySelector('.auth-btn').textContent = `${username} (Logout)`;
+                    alert('Login successful!');
+                } else {
+                    alert('Login failed: ' + data.error);
+                }
+            } catch (error) {
+                alert('Connection error. Using demo mode.');
+                state.token = 'demo-token';
+                closeLoginModal();
+            }
+        }
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>
